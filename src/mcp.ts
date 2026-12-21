@@ -17,8 +17,7 @@ const MAX_CHARS = 200_000;
 
 // Fields Garmin returns that Claude doesn't need and that identify you or where you live:
 // owner name/ID/photo URLs on activities, and GPS start/end points (often your front door).
-const DROP_KEY = /^(owner|userProfilePk$|userProfilePK$|userId$)|(Latitude|Longitude)$|^(polyline|geoPolylineDTO)$/i;
-
+const DROP_KEY = /^(owner|userProfilePk$|userProfilePK$|userId$)|(Latitude|Longitude|Lat|Lon|Lng)$|^(polyline|geoPolylineDTO|locationName|activityName|geo.*|.*Polyline.*|gps.*|.*Gps.*|startPoint|endPoint|location|coordinates|waypoints?)$/i;
 export function scrub(value: unknown): unknown {
   if (Array.isArray(value)) return value.map(scrub);
   if (value && typeof value === "object") {
